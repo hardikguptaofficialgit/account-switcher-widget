@@ -1,0 +1,12 @@
+bin/
+obj/
+publish/
+.vs/
+*.user
+*.suo
+TestResults/
+*.trx
+*.acsw
+*.log
+*.tmp
+*.bak
