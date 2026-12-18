@@ -44,11 +44,23 @@ A lightweight, pure-black matte Windows desktop widget for switching multiple ac
 
 ## Quick Start
 
-### Option 1: Download Prebuilt Release (Recommended)
-1. Download `AccountSwitcher-win-x64.zip` (or `AccountSwitcher.exe`) from the [**Releases**](https://github.com/hardikguptaofficialgit/account-switcher-widget/releases/latest) page.
-2. Make sure the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) is installed on Windows 10/11.
-3. Extract and run `AccountSwitcher.exe`.
-4. Sign in to each account in your app, then click **Save current** on its card once to capture its local profile snapshot. After that, switching is 1 click.
+### Option 1: Download the App (Recommended, No Install Needed)
+The Release build is a **self-contained, single-file** `AccountSwitcher.exe` for Windows 10/11 x64. You do **not** need to install .NET.
+
+1. **Download** `AccountSwitcher.exe` from the [**Releases**](https://github.com/hardikguptaofficialgit/account-switcher-widget/releases/latest) page. (Prefer a zip? `AccountSwitcher-win-x64.zip` contains the same single `AccountSwitcher.exe` plus this README and the license.)
+2. **Run** `AccountSwitcher.exe` by double-clicking it. It can live in any folder.
+3. **Set up your accounts:** the widget auto-detects the account you are currently signed in to. Sign in to each account in its app, then click **Save current** (or **+ Add** on the new-account banner) once per account to save its snapshot. After that, switching is 1 click.
+
+**Windows SmartScreen:** the `.exe` is an unsigned open-source build, so Windows may show "Windows protected your PC" on first launch. Click **More info**, then **Run anyway**. You can also verify the download against `SHA256SUMS.txt` on the Releases page, or build from source.
+
+**Handy options:** right-click the tray icon for **Start with Windows**, **Lock-screen status wallpaper**, and **Reset position**. Press `Ctrl+Alt+S` to quick-peek the widget over your open windows.
+
+### Troubleshooting
+- **Nothing appears?** Check the system tray (the icon may be under the `^` arrow) and left-click it, or press `Ctrl+Alt+S`. If the widget is off-screen, use tray -> **Reset position**.
+- **"Windows protected your PC"?** See the SmartScreen note above.
+- **Only one copy runs at a time.** Launching it again just brings the running widget to the front.
+- **First launch is a little slower** because the single-file build unpacks itself once; later launches are fast.
+- **Requirements:** Windows 10 version 19041 or newer (or Windows 11), x64.
 
 ### Option 2: Build from Source
 Requirements: Windows 10/11 (19041+) and [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
@@ -61,9 +73,9 @@ cd account-switcher-widget
 dotnet build -c Release
 dotnet test -c Release
 
-# Publish standalone output folder
-dotnet publish src/ChatGPTSwitcher.App/ChatGPTSwitcher.App.csproj -c Release -o publish
-.\publish\AccountSwitcher.exe
+# Publish a self-contained single-file .exe (no .NET runtime needed to run it)
+dotnet publish src/ChatGPTSwitcher.App/ChatGPTSwitcher.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish-single
+.\publish-single\AccountSwitcher.exe
 ```
 
 ---
